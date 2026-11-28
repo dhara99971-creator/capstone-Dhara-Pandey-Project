@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Foodie Express - order your favourite food online. Browse featured dishes, filter the menu by category and find top restaurants near you.">
+  <title>Foodie Express | Food Delivery</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Skip link for keyboard / screen reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a href="#home" class="brand" aria-label="Foodie Express home">
+        <img src="images/logo.svg" alt="Foodie Express logo" width="40" height="40">
+        <span class="brand-name">Foodie Express</span>
+      </a>
+
+      <!-- Mobile menu toggle (pure CSS using a checkbox) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Open or close navigation menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li class="has-dropdown">
+            <a href="#menu" aria-haspopup="true">Menu &#9662;</a>
+            <ul class="dropdown">
+              <li><a href="#featured">Featured Items</a></li>
+              <li><a href="#menu">Full Menu</a></li>
+              <li><a href="#offers">Today's Offers</a></li>
+            </ul>
+          </li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact" class="btn btn-small">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Fast &bull; Fresh &bull; Free delivery over &#8377;499</p>
+          <h1>Hungry? Get your favourite food <span>delivered hot</span>.</h1>
+          <p class="tagline">Choose from hundreds of dishes and top-rated restaurants near you. Your meal arrives in 30 minutes or less.</p>
+
+          <!-- Search form (visual only) -->
+          <form class="hero-form" action="#menu" method="get">
+            <label for="location" class="visually-hidden">Enter your delivery location</label>
+            <input type="text" id="location" name="location" placeholder="Enter your delivery location" required>
+            <button type="submit" class="btn">Find Food</button>
+          </form>
+
+          <a href="#menu" class="btn btn-outline">Explore Menu</a>
+        </div>
+
+        <div class="hero-image">
+          <img src="images/hero.svg" alt="A steaming bowl of fresh food with vegetables" width="400" height="300">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED ITEMS ================= -->
+    <section class="section" id="featured">
+      <div class="container">
+        <header class="section-head">
+          <h2>Featured Items</h2>
+          <p>Our most loved dishes, picked just for you.</p>
+        </header>
+
+        <div class="grid grid-3">
+          <article class="card featured">
+            <span class="badge">Best Seller</span>
+            <img src="images/burger.svg" alt="Juicy cheese burger with lettuce and patty" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Classic Cheese Burger</h3>
+              <p>Grilled patty, melted cheese, fresh lettuce and our secret sauce.</p>
+              <div class="card-footer">
+                <span class="price">&#8377;199</span>
+                <a href="#contact" class="btn btn-small">Order Now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card featured">
+            <span class="badge">Chef's Pick</span>
+            <img src="images/pizza.svg" alt="Wood fired pizza topped with pepperoni and herbs" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Pepperoni Pizza</h3>
+              <p>Crispy crust, rich tomato sauce, mozzarella and spicy pepperoni.</p>
+              <div class="card-footer">
+                <span class="price">&#8377;299</span>
+                <a href="#contact" class="btn btn-small">Order Now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card featured">
+            <span class="badge">New</span>
+            <img src="images/sushi.svg" alt="Two pieces of sushi with salmon and avocado" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Sushi Platter</h3>
+              <p>Fresh hand-rolled sushi served with soy sauce and wasabi.</p>
+              <div class="card-footer">
+                <span class="price">&#8377;399</span>
+                <a href="#contact" class="btn btn-small">Order Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU WITH CATEGORY FILTERS ================= -->
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <header class="section-head">
+          <h2>Our Menu</h2>
+          <p>Pick a category to filter the dishes.</p>
+        </header>
+
+        <!-- The radio buttons control the filter using only CSS -->
+        <input type="radio" name="category" id="f-all" class="filter-radio" checked>
+        <input type="radio" name="category" id="f-burgers" class="filter-radio">
+        <input type="radio" name="category" id="f-pizza" class="filter-radio">
+        <input type="radio" name="category" id="f-healthy" class="filter-radio">
+        <input type="radio" name="category" id="f-asian" class="filter-radio">
+        <input type="radio" name="category" id="f-indian" class="filter-radio">
+        <input type="radio" name="category" id="f-desserts" class="filter-radio">
+        <input type="radio" name="category" id="f-drinks" class="filter-radio">
+
+        <div class="filter-bar" role="group" aria-label="Menu categories">
+          <label for="f-all">All</label>
+          <label for="f-burgers">Burgers</label>
+          <label for="f-pizza">Pizza</label>
+          <label for="f-healthy">Healthy</label>
+          <label for="f-asian">Asian</label>
+          <label for="f-indian">Indian</label>
+          <label for="f-desserts">Desserts</label>
+          <label for="f-drinks">Drinks</label>
+        </div>
+
+        <div class="grid grid-4 menu-grid">
+          <article class="card cat-burgers">
+            <img src="images/burger.svg" alt="Cheese burger" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Cheese Burger</h3>
+              <p>Beef patty with cheddar.</p>
+              <div class="card-footer"><span class="price">&#8377;199</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-pizza">
+            <img src="images/pizza.svg" alt="Pepperoni pizza" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Pepperoni Pizza</h3>
+              <p>Loaded with mozzarella.</p>
+              <div class="card-footer"><span class="price">&#8377;299</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-healthy">
+            <img src="images/salad.svg" alt="Fresh garden salad bowl" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Garden Salad</h3>
+              <p>Fresh veggies, light dressing.</p>
+              <div class="card-footer"><span class="price">&#8377;149</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-asian">
+            <img src="images/sushi.svg" alt="Sushi rolls" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Sushi Platter</h3>
+              <p>Salmon and avocado rolls.</p>
+              <div class="card-footer"><span class="price">&#8377;399</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-indian">
+            <img src="images/biryani.svg" alt="Bowl of chicken biryani rice" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Chicken Biryani</h3>
+              <p>Aromatic rice with spices.</p>
+              <div class="card-footer"><span class="price">&#8377;249</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-desserts">
+            <img src="images/dessert.svg" alt="Chocolate cake with a cherry on top" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Choco Cake</h3>
+              <p>Rich, soft and chocolatey.</p>
+              <div class="card-footer"><span class="price">&#8377;129</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-drinks">
+            <img src="images/drink.svg" alt="Cold orange drink with a straw" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Mango Cooler</h3>
+              <p>Chilled and refreshing.</p>
+              <div class="card-footer"><span class="price">&#8377;79</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+
+          <article class="card cat-burgers">
+            <img src="images/fries.svg" alt="Crispy golden french fries in a red box" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <h3>Crispy Fries</h3>
+              <p>Salted and extra crunchy.</p>
+              <div class="card-footer"><span class="price">&#8377;99</span><a href="#contact" class="btn btn-small">Add</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESTAURANTS (with sidebar) ================= -->
+    <section class="section" id="restaurants">
+      <div class="container">
+        <header class="section-head">
+          <h2>Top Restaurants Near You</h2>
+          <p>Handpicked places with great taste and fast delivery.</p>
+        </header>
+
+        <div class="layout-with-sidebar">
+
+          <!-- Sidebar filters (visual only) -->
+          <aside class="sidebar" aria-label="Restaurant filters">
+            <form action="#restaurants" method="get">
+              <h3>Filters</h3>
+
+              <fieldset>
+                <legend>Cuisine</legend>
+                <ul class="filter-list">
+                  <li><label><input type="checkbox" name="cuisine" value="indian"> Indian</label></li>
+                  <li><label><input type="checkbox" name="cuisine" value="italian"> Italian</label></li>
+                  <li><label><input type="checkbox" name="cuisine" value="chinese"> Chinese</label></li>
+                  <li><label><input type="checkbox" name="cuisine" value="fastfood"> Fast Food</label></li>
+                </ul>
+              </fieldset>
+
+              <fieldset>
+                <legend>Rating</legend>
+                <ul class="filter-list">
+                  <li><label><input type="radio" name="rating" value="4"> 4.0 &amp; above</label></li>
+                  <li><label><input type="radio" name="rating" value="3"> 3.0 &amp; above</label></li>
+                </ul>
+              </fieldset>
+
+              <label for="sort" class="select-label">Sort by</label>
+              <select id="sort" name="sort">
+                <option>Recommended</option>
+                <option>Delivery time</option>
+                <option>Rating</option>
+                <option>Cost: low to high</option>
+              </select>
+
+              <button type="submit" class="btn btn-block">Apply Filters</button>
+            </form>
+          </aside>
+
+          <div class="grid grid-3 restaurant-grid">
+            <article class="card">
+              <img src="images/rest1.svg" alt="Front of Burger Hub restaurant with red awning" loading="lazy" width="400" height="200">
+              <div class="card-body">
+                <h3>Burger Hub</h3>
+                <p class="meta">Burgers, Fast Food</p>
+                <ul class="info-list">
+                  <li class="rating">&#9733; 4.5</li>
+                  <li>25 min</li>
+                  <li>&#8377;200 for two</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="images/rest2.svg" alt="Front of Green Bowl restaurant with green awning" loading="lazy" width="400" height="200">
+              <div class="card-body">
+                <h3>Green Bowl</h3>
+                <p class="meta">Salads, Healthy</p>
+                <ul class="info-list">
+                  <li class="rating">&#9733; 4.3</li>
+                  <li>30 min</li>
+                  <li>&#8377;300 for two</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="images/rest3.svg" alt="Front of Pasta Palace restaurant with purple awning" loading="lazy" width="400" height="200">
+              <div class="card-body">
+                <h3>Pasta Palace</h3>
+                <p class="meta">Italian, Pizza</p>
+                <ul class="info-list">
+                  <li class="rating">&#9733; 4.6</li>
+                  <li>35 min</li>
+                  <li>&#8377;500 for two</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="images/rest4.svg" alt="Front of Wok Express restaurant with blue awning" loading="lazy" width="400" height="200">
+              <div class="card-body">
+                <h3>Wok Express</h3>
+                <p class="meta">Chinese, Asian</p>
+                <ul class="info-list">
+                  <li class="rating">&#9733; 4.2</li>
+                  <li>28 min</li>
+                  <li>&#8377;350 for two</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="images/rest5.svg" alt="Front of Spice Route restaurant with golden awning" loading="lazy" width="400" height="200">
+              <div class="card-body">
+                <h3>Spice Route</h3>
+                <p class="meta">Indian, Biryani</p>
+                <ul class="info-list">
+                  <li class="rating">&#9733; 4.7</li>
+                  <li>32 min</li>
+                  <li>&#8377;400 for two</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="images/rest6.svg" alt="Front of Sweet Tooth bakery with pink awning" loading="lazy" width="400" height="200">
+              <div class="card-body">
+                <h3>Sweet Tooth</h3>
+                <p class="meta">Desserts, Bakery</p>
+                <ul class="info-list">
+                  <li class="rating">&#9733; 4.4</li>
+                  <li>20 min</li>
+                  <li>&#8377;250 for two</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <header class="section-head">
+          <h2>How It Works</h2>
+          <p>Get food in just three easy steps.</p>
+        </header>
+
+        <ol class="steps grid grid-3">
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">&#128205;</span>
+            <h3>Choose Location</h3>
+            <p>Enter your address to see restaurants that deliver to you.</p>
+          </li>
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">&#127829;</span>
+            <h3>Pick Your Food</h3>
+            <p>Browse the menu, filter by category and add dishes to your order.</p>
+          </li>
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">&#128692;</span>
+            <h3>Fast Delivery</h3>
+            <p>Our delivery partner brings your hot meal right to your door.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= OFFERS (TABS) ================= -->
+    <section class="section" id="offers">
+      <div class="container">
+        <header class="section-head">
+          <h2>Today's Offers</h2>
+          <p>Save more on every order.</p>
+        </header>
+
+        <div class="tabs">
+          <input type="radio" name="tab" id="tab-1" checked>
+          <input type="radio" name="tab" id="tab-2">
+          <input type="radio" name="tab" id="tab-3">
+
+          <div class="tab-labels" role="group" aria-label="Offer types">
+            <label for="tab-1">For You</label>
+            <label for="tab-2">Weekend</label>
+            <label for="tab-3">Students</label>
+          </div>
+
+          <div class="tab-panel panel-1">
+            <h3>20% OFF on your first order</h3>
+            <p>Use code <strong>FIRST20</strong> at checkout. Valid on orders above &#8377;199.</p>
+          </div>
+          <div class="tab-panel panel-2">
+            <h3>Free dessert on weekends</h3>
+            <p>Order any two main dishes on Saturday or Sunday and get a free Choco Cake.</p>
+          </div>
+          <div class="tab-panel panel-3">
+            <h3>Student discount 15%</h3>
+            <p>Show your student ID to our delivery partner and get 15% off on every order.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <header class="section-head">
+          <h2>What Our Customers Say</h2>
+          <p>Real words from happy food lovers.</p>
+        </header>
+
+        <div class="grid grid-3">
+          <blockquote class="testimonial">
+            <p>"The food reached in 25 minutes and it was still hot. Amazing service!"</p>
+            <footer>&mdash; <cite>Aarav Sharma</cite>, Delhi</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"So many choices and the filters make finding food super easy."</p>
+            <footer>&mdash; <cite>Priya Patel</cite>, Mumbai</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"Best prices and great offers for students. I order every weekend."</p>
+            <footer>&mdash; <cite>Rohan Verma</cite>, Pune</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (ACCORDION) ================= -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <h2>Frequently Asked Questions</h2>
+        </header>
+
+        <details class="accordion" open>
+          <summary>How long does delivery take?</summary>
+          <p>Most orders arrive within 30 to 40 minutes depending on distance and traffic.</p>
+        </details>
+        <details class="accordion">
+          <summary>What payment methods do you accept?</summary>
+          <p>We accept UPI, debit/credit cards, net banking and cash on delivery.</p>
+        </details>
+        <details class="accordion">
+          <summary>Can I cancel my order?</summary>
+          <p>Yes, you can cancel within 2 minutes of placing the order for a full refund.</p>
+        </details>
+        <details class="accordion">
+          <summary>Is there a minimum order value?</summary>
+          <p>There is no minimum order, but delivery is free above &#8377;499.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT FORM ================= -->
+    <section class="section section-alt" id="contact">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <h2>Place an Order / Contact Us</h2>
+          <p>Fill in the form and we will get back to you shortly.</p>
+        </header>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Riya Singh" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+            </div>
+            <div class="form-group">
+              <label for="dish">Choose a Dish</label>
+              <select id="dish" name="dish" required>
+                <option value="">-- Select --</option>
+                <option>Cheese Burger</option>
+                <option>Pepperoni Pizza</option>
+                <option>Garden Salad</option>
+                <option>Sushi Platter</option>
+                <option>Chicken Biryani</option>
+                <option>Choco Cake</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="House no, street, city" required></textarea>
+          </div>
+
+          <fieldset class="payment">
+            <legend>Payment Method</legend>
+            <label><input type="radio" name="payment" value="upi" checked> UPI</label>
+            <label><input type="radio" name="payment" value="card"> Card</label>
+            <label><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+          </fieldset>
+
+          <label class="checkbox">
+            <input type="checkbox" name="offers"> Send me offers and updates
+          </label>
+
+          <button type="submit" class="btn btn-block">Submit</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <div class="footer-col">
+        <a href="#home" class="brand brand-light">
+          <img src="images/logo.svg" alt="Foodie Express logo" width="40" height="40">
+          <span class="brand-name">Foodie Express</span>
+        </a>
+        <p>Delicious food from the best restaurants, delivered fast to your door.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@foodieexpress.com">hello@foodieexpress.com</a></li>
+          <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+          <li>Pune, Maharashtra, India</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <ul class="social">
+          <li>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7V14h2.7v8z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.3 1.8-2.2-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.7 11.7 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.8.1a4.1 4.1 0 0 0 3.8 2.8A8.2 8.2 0 0 1 2 18.4 11.6 11.6 0 0 0 8.3 20c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="copyright">&copy; 2026 Foodie Express. All rights reserved. Made as a Web Development Capstone Project.</p>
+  </footer>
+
+</body>
+</html>
